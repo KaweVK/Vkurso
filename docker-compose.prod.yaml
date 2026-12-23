@@ -3,8 +3,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: prod
       SERVER_PORT: 10000
-      POSTGRES_HOST: ${POSTGRES_HOST:?Defina POSTGRES_HOST no arquivo .env.prod}
-      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      DATABASE_URL: ${DATABASE_URL:?Defina DATABASE_URL no arquivo .env.prod}
       REDIS_HOST: ${REDIS_HOST:?Defina REDIS_HOST no arquivo .env.prod}
       REDIS_PORT: ${REDIS_PORT:-6379}
       URL_FRONTEND: ${URL_FRONTEND:?Defina URL_FRONTEND no arquivo .env.prod}
