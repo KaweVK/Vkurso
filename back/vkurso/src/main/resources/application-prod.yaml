@@ -5,6 +5,10 @@ spring:
     import: optional:file:.env[.properties]
   datasource:
     url: ${DATABASE_URL}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      keepalive-time: 0
   data:
     redis:
       host: ${REDIS_HOST:redis}

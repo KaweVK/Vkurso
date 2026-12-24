@@ -1,5 +1,7 @@
 package com.kawevk.vkurso.shared.config;
 
+import com.zaxxer.hikari.HikariDataSource;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
 import org.springframework.context.annotation.Bean;
@@ -13,7 +15,8 @@ import java.net.URI;
 public class DatabaseConfig {
 
     @Bean
-    public DataSource dataSource(DataSourceProperties properties) {
+    @ConfigurationProperties("spring.datasource.hikari")
+    public HikariDataSource dataSource(DataSourceProperties properties) {
         String configuredUrl = properties.getUrl();
 
         if (isPostgresUri(configuredUrl)) {
@@ -32,7 +35,9 @@ public class DatabaseConfig {
             properties.setUrl(toJdbcUrl(databaseUri));
         }
 
-        return properties.initializeDataSourceBuilder().build();
+        return properties.initializeDataSourceBuilder()
+                .type(HikariDataSource.class)
+                .build();
     }
 
     private boolean isPostgresUri(String url) {
